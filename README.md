@@ -8,8 +8,11 @@
 `ocpitokens` reads and writes the HTTP messages of the Tokens module of OCPI
 in Go: the requests and the responses, with their method, URL, headers and body.
 
-> **Status:** in development, before v1.0.0. The repository has its tooling and
-> no code yet. The package for OCPI 2.3.0 comes first.
+> **Status:** in development, before v1.0.0. The package
+> [ocpi230](ocpi230/README.md) writes and reads the HTTP requests of OCPI 2.3.0
+> Edition 2. The package `message` of
+> [ocpi230http](https://github.com/evcorehq/ocpi230http) writes and reads the
+> responses.
 > [CHANGELOG.md](CHANGELOG.md) lists each change.
 
 ## Overview
@@ -33,7 +36,12 @@ has the same text on one page.
 
 ## Dependencies
 
-None yet: only the Go standard library.
+The library uses two modules:
+
+| Module | Reason |
+| --- | --- |
+| [ocpi230types](https://github.com/evcorehq/ocpi230types) | The objects and the types of the parameters. Its errors are the errors of this library |
+| [ocpi230http](https://github.com/evcorehq/ocpi230http) | What all modules share: the JSON of the objects, the headers, the pages, PATCH and the response format |
 
 ## Documentation
 
@@ -51,3 +59,7 @@ the [Contributor License Agreement](CLA.md).
 ## License
 
 [MIT](LICENSE), copyright Alexis Sánchez.
+
+The files in `ocpi230/testdata/spec` are unchanged copies of the OCPI
+specification, copyright EVRoaming Foundation, under
+[their own license](ocpi230/testdata/spec/SOURCE.md).

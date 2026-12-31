@@ -8,6 +8,12 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- The package `ocpi230` has the requests of the Tokens module of OCPI 2.3.0
+  Edition 2, with `ReadSenderRequest` and `ReadReceiverRequest` for a server.
+  The requests come from `ocpi230messages`.
+
 ### Build System
 
 - The shared Go tooling, the testing policy and the workflows of the OCPI

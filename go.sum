@@ -1,0 +1,4 @@
+github.com/evcorehq/ocpi230http v0.4.1-0.20261231163243-266ea38af651 h1:OGi+e/29swYjf/IyIZi1T6HnH45Z5N9242BrArZN1xA=
+github.com/evcorehq/ocpi230http v0.4.1-0.20261231163243-266ea38af651/go.mod h1:togKC0HSljrDN0MfLOVAq777mkJJWoZXxXRT55V0+/4=
+github.com/evcorehq/ocpi230types v0.3.1 h1:ZO1FUu6tY8XJn9M5QKB2Z3uYqNsETWSK/h06v+ED+X8=
+github.com/evcorehq/ocpi230types v0.3.1/go.mod h1:RW8DikbmtU60i36vTGQejqubcXiJp8m6tyPp+UQ9xts=
