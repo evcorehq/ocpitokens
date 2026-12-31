@@ -221,7 +221,9 @@ the same commands. Run `make check` before pushing.
 ## This repository
 
 - Category: shared platform code. Coverage floor: 90%.
-- Levels: unit and functional tests. There is no database and no network.
-- Fuzz targets: none yet. Each parser of a request or of a response owes one.
+- Levels: unit and functional tests. There is no database and no network. The
+  copies of the spec in `ocpi230/testdata/spec` are for the functional tests.
+- Fuzz targets: `FuzzParseReceiver` and `FuzzParseSender`. Each parser of a
+  request owes one.
 - Named hot paths: none yet.
 - Database: none, so no `testdb` and no obligations registry.
