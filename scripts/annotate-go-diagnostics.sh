@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+level="${1:-error}"
+
+encode() {
+  local value="$1"
+  # Do not quote the replacement: bash 3.2, the version of macOS, keeps the
+  # quotes in the result.
+  value="${value//%/%25}"
+  value="${value//$'\n'/%0A}"
+  value="${value//$'\r'/%0D}"
+  printf '%s' "${value}"
+}
+
+# encode_file also encodes a comma, because it separates the properties of an
+# annotation. The patterns below let no colon into a file name.
+encode_file() {
+  local value
+  value="$(encode "$1")"
+  printf '%s' "${value//,/%2C}"
+}
+
+while IFS= read -r raw; do
+  if [[ -z "${raw}" ]]; then
+    continue
+  fi
+
+  raw="${raw#vet: }" # go vet writes it before a compile error
+  line="$(encode "${raw}")"
+
+  if [[ "${raw}" =~ ^([^:]+):([0-9]+):([0-9]+):[[:space:]](.*)$ ]]; then
+    file="${BASH_REMATCH[1]}"
+    line_no="${BASH_REMATCH[2]}"
+    col_no="${BASH_REMATCH[3]}"
+    message="$(encode "${BASH_REMATCH[4]}")"
+    echo "::${level} file=$(encode_file "${file}"),line=${line_no},col=${col_no}::${message}"
+    continue
+  fi
+
+  if [[ "${raw}" =~ ^([^:]+):([0-9]+):[[:space:]](.*)$ ]]; then
+    file="${BASH_REMATCH[1]}"
+    line_no="${BASH_REMATCH[2]}"
+    message="$(encode "${BASH_REMATCH[3]}")"
+    echo "::${level} file=$(encode_file "${file}"),line=${line_no}::${message}"
+    continue
+  fi
+
+  echo "::${level}::${line}"
+done
+
