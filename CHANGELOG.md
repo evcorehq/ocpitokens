@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.1.0] - 2026-12-31
+
 ### Features
 
 - The package `ocpi230` has the requests of the Tokens module of OCPI 2.3.0
@@ -18,3 +20,6 @@ with the section names of Conventional Changelog. The project follows
 
 - The shared Go tooling, the testing policy and the workflows of the OCPI
   engine.
+
+[Unreleased]: https://github.com/evcorehq/ocpitokens/compare/v0.1.0...HEAD
+[v0.1.0]: https://github.com/evcorehq/ocpitokens/releases/tag/v0.1.0
