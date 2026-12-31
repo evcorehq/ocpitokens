@@ -18,7 +18,9 @@ import (
 //
 //nolint:ireturn // The path and the method decide the type.
 func ReadSenderRequest(received *http.Request) (Request, error) {
-	return message.ReadRequest(received, ParseSender)
+	return message.ReadRequest(
+		received, ParseSender, http.MethodPost,
+	)
 }
 
 // ReadReceiverRequest reads an HTTP request to the Receiver Interface with
@@ -33,5 +35,7 @@ func ReadSenderRequest(received *http.Request) (Request, error) {
 //
 //nolint:ireturn // The method decides the type.
 func ReadReceiverRequest(received *http.Request) (Request, error) {
-	return message.ReadRequest(received, ParseReceiver)
+	return message.ReadRequest(
+		received, ParseReceiver, http.MethodPut, http.MethodPatch,
+	)
 }

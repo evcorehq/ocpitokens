@@ -92,9 +92,9 @@ packages of their own. Run them with `make test-e2e`: `go test -tags=e2e ./...`
 also runs the other levels.
 
 One file holds tests of one level. A helper needed at two levels is declared
-in each file. Runnable examples (`example_*_test.go`) are unit tests. An
-example that needs a fake or an import that unit tests may not have is a
-functional test (`example_*_functional_test.go`).
+in each file. A runnable example has the lowest level that allows what it
+uses. So `example_*_test.go` is a unit test, `example_*_functional_test.go` a
+functional test, and `example_*_integration_test.go` an integration test.
 
 The `testlevels` linter (from `evcorehq/testkit`, run in CI lint) fails a
 file that:
@@ -224,8 +224,9 @@ the same commands. Run `make check` before pushing.
 ## This repository
 
 - Category: shared platform code. Coverage floor: 90%.
-- Levels: unit and functional tests. There is no database and no network. The
-  copies of the spec in `ocpi230/testdata/spec` are for the functional tests.
+- Levels: unit and functional tests. There is no database, and no network
+  but the loopback interface. The copies of the spec in
+  `ocpi230/testdata/spec` are for the functional tests.
 - Fuzz targets: `FuzzParseReceiver` and `FuzzParseSender`. Each parser of a
   request owes one.
 - Named hot paths: none yet.

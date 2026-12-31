@@ -127,6 +127,19 @@ func TestGetList_KeepsThePage(t *testing.T) {
 	}
 }
 
+// The request says that it starts at offset 0, so its URL must say so too.
+func TestGetList_RefusesAnEndpointWithAPage(t *testing.T) {
+	t.Parallel()
+
+	sent := ocpi230.NewGetList(ocpi230http.PageRequest{})
+	address := must[types.URL](t)(types.NewURL(endpoint + "?offset=100"))
+
+	text, err := sent.URL(address)
+	if text != "" || !errors.Is(err, types.ErrInvalidValue) {
+		t.Errorf("got %q, %v", text, err)
+	}
+}
+
 func TestParseSender_ReportsAParameterThatIsWrong(t *testing.T) {
 	t.Parallel()
 
