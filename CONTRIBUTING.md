@@ -89,6 +89,7 @@ stay under one license holder and be relicensed in the future.
 Only the maintainer releases, from a machine with GPG set up, because every
 tag is signed and annotated. The public key must be registered on the
 maintainer's GitHub account: the Release workflow checks the tag against it.
+The release script also needs the GitHub CLI, signed in with `gh auth login`.
 
 1. Move the `Unreleased` lines of `CHANGELOG.md` to a new section for the
    version, on a branch named `release/vX.Y.Z`. The heading is `## [v0.1.0]`
