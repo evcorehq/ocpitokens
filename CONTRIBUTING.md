@@ -14,8 +14,9 @@ Thanks for your interest in improving `ocpitokens`.
 ### Lint configuration
 
 `golangci.yml` is shared with the other repositories of the OCPI engine. It
-enables every linter (`default: all`) and every revive rule. Only the module
-lists in the `depguard` and `wrapcheck` settings, the `exhaustruct` type list
+starts from every linter (`default: all`) and every revive rule, and names the
+few that are off: the `disable` list, and the revive rules with
+`disabled: true`. Only the module lists in the `depguard` and `wrapcheck` settings, the `exhaustruct` type list
 and the exclusions for the layout of each repository differ. Change a rule in
 every repository in the same way. Fix a finding instead of excluding it; add a
 `//nolint:<linter> // <reason>` comment only where the spec or the layout of
